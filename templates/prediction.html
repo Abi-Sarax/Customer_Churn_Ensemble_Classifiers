@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-size: 1.3rem;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .btn-primary {
+            background-color: #2575fc;
+            border: none;
+        }
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .form-group label {
+            font-weight: 500;
+        }
+        .alert {
+            font-size: 1.1rem;
+        }
+        /* Align the buttons in the card header */
+        .card-header .btn-logout {
+            margin-left: 10px;
+        }
+        /* Style the predict button */
+        .btn-predict {
+            background-color: #28a745;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .btn-predict:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <span>Customer Churn Prediction</span>
+            <div class="d-flex">
+                <a href="/graph" class="btn-logout">Graph</a>
+            </div>
+        </div>
+        <div class="card-body">
+
+            <form method="POST">
+                <div class="row">
+                    {% for field in input_fields %}
+                    <div class="form-group col-md-6">
+                        <label>{{ field.name }}</label>
+                        {% if field.type == 'select' %}
+                            <select name="{{ field.name }}" class="form-control">
+                                {% for opt in field.options %}
+                                    <option value="{{ opt }}">{{ opt }}</option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input type="text" name="{{ field.name }}" class="form-control" placeholder="Enter {{ field.name }}">
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-predict mt-3">Predict</button>
+                </div>
+            </form>
+
+            {% if result %}
+            <div class="alert alert-success mt-4 text-center">
+                <strong>Prediction:</strong> {{ result }} <br>
+                <strong>Probability:</strong> {{ probability }}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="alert alert-danger mt-4 text-center">
+                {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

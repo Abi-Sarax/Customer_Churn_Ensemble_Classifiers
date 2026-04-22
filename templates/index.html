@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Customer Churn Prediction</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Churn Prediction</h1>
+        </div>
+        <nav>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('prediction') }}">Prediction</a>
+            <a href="{{ url_for('graph') }}">Graph</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h2>Welcome to Customer Churn Prediction</h2>
+        <p>Make accurate predictions for customer churn using machine learning.</p>
+    </section>
+    <footer>
+        <p>&copy; 2025 Customer Churn Prediction</p>
+    </footer>
+</body>
+</html>

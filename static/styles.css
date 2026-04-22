@@ -1,0 +1,117 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header .logo h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+section.hero {
+    background: #007bff;
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+section.hero h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+section.hero p {
+    font-size: 18px;
+}
+
+section.form-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+section.form-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+section.form-container label {
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+section.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+section.form-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+section.form-container button:hover {
+    background-color: #0056b3;
+}
+
+section.graph-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+section.graph-container img {
+    max-width: 100%;
+    height: auto;
+}
