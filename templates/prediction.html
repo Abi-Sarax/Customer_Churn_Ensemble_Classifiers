@@ -2,117 +2,188 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Customer Churn Prediction</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        body {
-            background: #f8f9fa;
-            font-family: 'Segoe UI', sans-serif;
-        }
-        .container {
-            margin-top: 50px;
-        }
-        .card {
-            border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-        }
-        .card-header {
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-            color: white;
-            font-size: 1.3rem;
-            border-top-left-radius: 15px;
-            border-top-right-radius: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 20px;
-        }
-        .btn-primary {
-            background-color: #2575fc;
-            border: none;
-        }
-        .btn-logout {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-        .form-group label {
-            font-weight: 500;
-        }
-        .alert {
-            font-size: 1.1rem;
-        }
-        /* Align the buttons in the card header */
-        .card-header .btn-logout {
-            margin-left: 10px;
-        }
-        /* Style the predict button */
-        .btn-predict {
-            background-color: #28a745;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-        .btn-predict:hover {
-            background-color: #218838;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction - Retrieval-Augmented Churn Prediction</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<div class="container">
-    <div class="card">
-        <div class="card-header">
-            <span>Customer Churn Prediction</span>
-            <div class="d-flex">
-                <a href="/graph" class="btn-logout">Graph</a>
-            </div>
+    <header>
+        <div class="logo">
+            <h1>Retrieval-Augmented <span>Churn Prediction</span></h1>
         </div>
-        <div class="card-body">
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('graph') }}">Analytics</a>
+            <a href="{{ url_for('results') }}">Results</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
 
-            <form method="POST">
-                <div class="row">
-                    {% for field in input_fields %}
-                    <div class="form-group col-md-6">
-                        <label>{{ field.name }}</label>
-                        {% if field.type == 'select' %}
-                            <select name="{{ field.name }}" class="form-control">
-                                {% for opt in field.options %}
-                                    <option value="{{ opt }}">{{ opt }}</option>
-                                {% endfor %}
-                            </select>
+    <main class="page-shell">
+        <section class="stats-grid compact-grid">
+            <article class="stat-card">
+                <span class="stat-label">Deployed Model</span>
+                <strong>{{ model_name }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Accuracy</span>
+                <strong>{{ metrics.accuracy }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Recall</span>
+                <strong>{{ metrics.recall }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Threshold</span>
+                <strong>{{ decision_threshold }}</strong>
+            </article>
+        </section>
+
+        <section class="prediction-layout">
+            <div class="card form-card">
+                <div class="card-header">
+                    <h3>Customer Profile</h3>
+                    <div class="header-actions">
+                        <a href="{{ url_for('graph') }}" class="btn-secondary">Analytics</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row">
+                            {% for field in input_fields %}
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{ field.name }}</label>
+                                    {% if field.type == 'select' %}
+                                        <select name="{{ field.name }}">
+                                            {% for opt in field.options %}
+                                                <option value="{{ opt }}" {% if values and values.get(field.name) == opt %}selected{% endif %}>{{ opt }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    {% else %}
+                                        <input type="text" name="{{ field.name }}" value="{{ values.get(field.name, '') if values else '' }}" placeholder="Enter {{ field.name }}">
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary mt-3">Predict Churn</button>
+                        </div>
+                    </form>
+
+                    {% if error %}
+                    <div class="alert alert-danger mt-4 text-center">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <aside class="results-column">
+                <div class="card result-card">
+                    <div class="card-header">
+                        <h3>Prediction Result</h3>
+                    </div>
+                    <div class="card-body">
+                        {% if result %}
+                        <div class="result-pill {% if 'Yes' in result %}risk-high{% else %}risk-low{% endif %}">{{ result }}</div>
+                        <div class="probability-block">
+                            <span>Predicted churn probability</span>
+                            <strong>{{ probability }}</strong>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: {{ probability_value }}%;"></div>
+                            </div>
+                            <small>Risk band: {{ risk_band }}</small>
+                        </div>
                         {% else %}
-                            <input type="text" name="{{ field.name }}" class="form-control" placeholder="Enter {{ field.name }}">
+                        <p class="muted-copy">Submit a customer profile to see the churn risk, confidence level, and explanation.</p>
                         {% endif %}
                     </div>
+                </div>
+
+                <div class="card insight-card">
+                    <div class="card-header">
+                        <h3>Why The Model Thinks This</h3>
+                    </div>
+                    <div class="card-body">
+                        {% if risk_factors %}
+                        <h4>Risk Signals</h4>
+                        <ul class="feature-list">
+                            {% for item in risk_factors %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+
+                        {% if protective_factors %}
+                        <h4>Retention Signals</h4>
+                        <ul class="feature-list">
+                            {% for item in protective_factors %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+                <h3>Selected Model Features</h3>
+                <p class="muted-copy">
+                    {% if selected_features %}
+                    {{ selected_features | join(', ') }}
+                    {% else %}
+                    This deployed model uses the full processed feature set instead of the hybrid selector output.
+                    {% endif %}
+                </p>
+            </div>
+            <div class="panel">
+                <h3>Top Global Drivers</h3>
+                <ul class="feature-list">
+                    {% for item in feature_importance %}
+                    <li>{{ item.feature }} <span>{{ item.importance }}</span></li>
                     {% endfor %}
-                </div>
-                <div class="text-center">
-                    <button type="submit" class="btn btn-predict mt-3">Predict</button>
-                </div>
-            </form>
-
-            {% if result %}
-            <div class="alert alert-success mt-4 text-center">
-                <strong>Prediction:</strong> {{ result }} <br>
-                <strong>Probability:</strong> {{ probability }}
+                </ul>
             </div>
-            {% endif %}
+        </section>
 
-            {% if error %}
-            <div class="alert alert-danger mt-4 text-center">
-                {{ error }}
+        <section class="panel comparison-panel">
+            <h3>Model Comparison Snapshot</h3>
+            <div class="table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Threshold</th>
+                            <th>Recall</th>
+                            <th>F1</th>
+                            <th>ROC-AUC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in model_comparison %}
+                        <tr>
+                            <td>{{ row.model }}</td>
+                            <td>{{ row.threshold }}</td>
+                            <td>{{ row.recall }}</td>
+                            <td>{{ row.f1 }}</td>
+                            <td>{{ row.roc_auc }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
-            {% endif %}
+        </section>
+    </main>
 
-        </div>
-    </div>
-</div>
-
+    <footer>
+        <p>&copy; 2026 Retrieval-Augmented Churn Prediction. Built with Machine Learning.</p>
+    </footer>
 </body>
 </html>

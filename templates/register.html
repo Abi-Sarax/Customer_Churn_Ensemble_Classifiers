@@ -3,32 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Customer Churn Prediction</title>
+    <title>Register - Retrieval-Augmented Churn Prediction</title>
     <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="logo">
-            <h1>Churn Prediction</h1>
+            <h1>Retrieval-Augmented <span>Churn Prediction</span></h1>
         </div>
         <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('results') }}">Results</a>
             <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
         </nav>
     </header>
     <section class="form-container">
-        <h2>Register</h2>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join us to start predicting customer churn</p>
         <form action="{{ url_for('register') }}" method="POST">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
-            <button type="submit">Register</button>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required>
+            <button type="submit">Create Account</button>
         </form>
-        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a>.</p>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
     </section>
     <footer>
-        <p>&copy; 2025 Customer Churn Prediction</p>
+        <p>&copy; 2026 Retrieval-Augmented Churn Prediction. Built with Machine Learning.</p>
     </footer>
 </body>
 </html>

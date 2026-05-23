@@ -1,0 +1,31 @@
+flowchart TD
+    A[Load Dataset] --> B[Data Preprocessing]
+    B --> C[Split Train/Valid/Test]
+    C --> D[Retrieval Feature Augmentation]
+    D --> E[Feature Selection]
+    E --> F[Model Training & Comparison]
+    F --> G[Threshold Tuning]
+    G --> H[Save Model Artifacts]
+    H --> I[Flask Web App]
+    I --> J[Prediction Endpoint]
+    J --> K[Explainable Output]
+    
+    subgraph "Data Pipeline"
+        A
+        B
+        C
+    end
+    
+    subgraph "ML Pipeline"
+        D
+        E
+        F
+        G
+        H
+    end
+    
+    subgraph "Web Interface"
+        I
+        J
+        K
+    end

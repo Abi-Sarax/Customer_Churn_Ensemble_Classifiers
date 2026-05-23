@@ -3,27 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Customer Churn Prediction</title>
+    <title>Retrieval-Augmented Churn Prediction</title>
     <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="logo">
-            <h1>Churn Prediction</h1>
+            <h1>Retrieval-Augmented <span>Churn Prediction</span></h1>
         </div>
         <nav>
+            <a href="{{ url_for('prediction') }}">Prediction</a>
+            <a href="{{ url_for('graph') }}">Analytics</a>
+            <a href="{{ url_for('results') }}">Results</a>
             <a href="{{ url_for('login') }}">Login</a>
             <a href="{{ url_for('register') }}">Register</a>
-            <a href="{{ url_for('prediction') }}">Prediction</a>
-            <a href="{{ url_for('graph') }}">Graph</a>
         </nav>
     </header>
-    <section class="hero">
-        <h2>Welcome to Customer Churn Prediction</h2>
-        <p>Make accurate predictions for customer churn using machine learning.</p>
-    </section>
+
+    <main class="dashboard-shell">
+        <section class="hero hero-compact">
+            <div class="hero-content">
+                <p class="eyebrow">Stacked Ensemble Framework</p>
+                <h2>Customer Churn Prediction With Clear Reasons</h2>
+                <p>Predict churn risk, review the model score, and surface the strongest customer-level signals from the trained pipeline.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('prediction') }}" class="btn">Open Predictor</a>
+                    <a href="{{ url_for('graph') }}" class="btn btn-dark">View Analytics</a>
+                    <a href="{{ url_for('results') }}" class="btn btn-dark">Final Results</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Deployed Model</span>
+                <strong>{{ model_name }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Accuracy</span>
+                <strong>{{ metrics.accuracy }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Recall</span>
+                <strong>{{ metrics.recall }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Decision Threshold</span>
+                <strong>{{ decision_threshold }}</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+                <h3>How This Version Works</h3>
+                <ul class="feature-list">
+                    <li>Preprocesses numeric and categorical customer data</li>
+                    <li>Balances churn examples during training</li>
+                    <li>Applies hybrid feature selection</li>
+                    <li>Combines multiple models with stacking</li>
+                    <li>Returns prediction, risk band, and top reasons</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h3>Top Drivers</h3>
+                <ul class="feature-list">
+                    {% for item in top_features %}
+                    <li>{{ item.feature }} <span>{{ item.importance }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <section class="panel comparison-panel">
+            <h3>Validation Model Comparison</h3>
+            <div class="table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Threshold</th>
+                            <th>Recall</th>
+                            <th>F1</th>
+                            <th>ROC-AUC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in model_comparison %}
+                        <tr>
+                            <td>{{ row.model }}</td>
+                            <td>{{ row.threshold }}</td>
+                            <td>{{ row.recall }}</td>
+                            <td>{{ row.f1 }}</td>
+                            <td>{{ row.roc_auc }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2025 Customer Churn Prediction</p>
+        <p>&copy; 2026 Retrieval-Augmented Churn Prediction. Built with Machine Learning.</p>
     </footer>
 </body>
 </html>

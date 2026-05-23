@@ -3,26 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graph - Customer Churn Prediction</title>
+    <title>Analytics - Retrieval-Augmented Churn Prediction</title>
     <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="logo">
-            <h1>Churn Prediction</h1>
+            <h1>Retrieval-Augmented <span>Churn Prediction</span></h1>
         </div>
         <nav>
             <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('prediction') }}">Prediction</a>
+            <a href="{{ url_for('results') }}">Results</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
         </nav>
     </header>
-    <section class="graph-container">
-        <h2>Churn Distribution Graph</h2>
-        <img src="data:image/png;base64,{{ plot_data }}" alt="Churn Distribution">
-    </section>
+
+    <main class="page-shell">
+        <section class="stats-grid compact-grid">
+            <article class="stat-card">
+                <span class="stat-label">Deployed Model</span>
+                <strong>{{ model_name }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Non-Churn Customers</span>
+                <strong>{{ class_distribution.non_churn }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Churn Customers</span>
+                <strong>{{ class_distribution.churn }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Threshold</span>
+                <strong>{{ decision_threshold }}</strong>
+            </article>
+        </section>
+
+        <section class="graph-container">
+            <h2>Dataset And Model Analytics</h2>
+            <img src="data:image/png;base64,{{ plot_data }}" alt="Churn analytics">
+        </section>
+
+        <section class="panel comparison-panel">
+            <h3>Validation Model Comparison</h3>
+            <div class="table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Threshold</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1</th>
+                            <th>ROC-AUC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in model_comparison %}
+                        <tr>
+                            <td>{{ row.model }}</td>
+                            <td>{{ row.threshold }}</td>
+                            <td>{{ row.precision }}</td>
+                            <td>{{ row.recall }}</td>
+                            <td>{{ row.f1 }}</td>
+                            <td>{{ row.roc_auc }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2025 Customer Churn Prediction</p>
+        <p>&copy; 2026 Retrieval-Augmented Churn Prediction. Built with Machine Learning.</p>
     </footer>
 </body>
 </html>
